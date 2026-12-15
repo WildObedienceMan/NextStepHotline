@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Try NextStepHotline • 1019 Ministries</title>
 <meta property="og:title" content="Work starts Monday. Could you help?">
-<meta property="og:description" content="Try a fictional Cincinnati story with 1019 Ministries. A pair of work boots, a bus pass and one question after the first shift.">
+<meta property="og:description" content="Try a fictional Cincinnati story with 1019 Ministries. A pair of work boots, a bus pass and one way to help without sharing your number.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://wildobedienceman.github.io/NextStepHotline/preview.jpg">
 <meta property="og:image:alt" content="A pair of work boots by the window. Work starts Monday.">
@@ -167,14 +167,16 @@ summary::-webkit-details-marker{display:none}
 </main>
 <footer id="faq" class="screen footer">
 <div class="faq">
-<div class="intro"><h2>Before you jump in</h2><p>How the Cincinnati pilot is designed to work once it opens.</p></div>
+<div class="intro"><h2>Before you jump in</h2><p>How the proposed volunteer network would work. The live hotline is still in development.</p></div>
 <div>
-<details><summary>What if I only have an hour?</summary><p>Browse whenever you like. You decide which open task fits your schedule. Check the deadline and wait for a confirmed plan before heading out. If you need to cancel, release the task and tell the coordinator right away.</p></details>
-<details><summary>Do I have to spend money?</summary><p>No. You can offer time, a service or an item. You can also ask 1019 to supply an item for you to deliver. Funding may be unavailable. Never spend money expecting reimbursement without written approval and a limit.</p></details>
-<details><summary>How do you keep people safe?</summary><p>Adults complete screening, receive staff approval and sign the current agreement before claiming. Staff review each plan. Volunteers use verified drop-offs or specifically approved public meetings. Staff handle rides and private locations. No plan is risk-free. Stop and report concerns, and call 911 for emergencies.</p></details>
-<details><summary>Who can see a request?</summary><p>Authorized staff see the original message privately. The neighbor can agree to an edited public or Team-only task, change their mind or choose private help. Exact handoff instructions go only to the assigned member. The volunteer never needs the neighbor’s phone number.</p></details>
-<details><summary>What if I need help myself?</summary><p>The plan is to accept a text, voicemail or web request without an account. A trusted helper can ask with permission. No religious participation is required. This demo cannot receive requests. The pilot will have staffed hours and cannot guarantee assistance. For emergencies call 911.</p></details>
-<details><summary>Could a church or business help?</summary><p>Yes. A church might host a verified collection desk. A shop might offer exchanges when boots don’t fit. A partner can also offer skills or items without browsing anyone’s private story. A coordinator follows up to work out the details.</p></details>
+<details><summary>What if I only have an hour?</summary><p>Choose one task that fits your day. No required schedule, explanation for passing or obligation to help again. If plans change, release the task so someone else can choose it.</p></details>
+<details><summary>Will anyone get my cell number?</summary><p>The proposed match uses preset updates through 1019. Neither person sees the other’s phone number or gets a direct inbox. Updates end when the task ends. A future need goes back to the board with permission, never straight to a previous helper.</p></details>
+<details><summary>What if I feel pressured?</summary><p>Either person can leave. Block the match and report unwanted contact to 1019. No explanation to the other person is required. If you give out your number yourself, 1019 cannot stop calls or texts outside the service. You can block those on your phone. For emergencies, call 911.</p></details>
+<details><summary>Can we stay in touch if we want?</summary><p>Yes, if both people independently want that. Keep the decision separate from receiving help. Nobody should ask for contact details as a condition of help. An optional update to 1019 does not open a private chat.</p></details>
+<details><summary>Do I need to buy something?</summary><p>No. You might deliver a pair a shop has already set aside. A gift is your choice. Never assume reimbursement.</p></details>
+<details><summary>How would a handoff work?</summary><p>The pilot would start with screened adult helpers, approved public pickup points and agreed times. No home visits or rides. There is always some risk. Skip any plan that feels unsafe.</p></details>
+<details><summary>What if I need help?</summary><p>At launch, the goal is to ask by text, voicemail or a web form with no account. You choose what goes on the board and can withdraw it. Prayer and religious participation are optional. This demo cannot take requests. No response or match is guaranteed, and 1019 is not an emergency service.</p></details>
+<details><summary>Who runs it?</summary><p>The idea is a volunteer network with no paid staff. The system handles routine matches and sends a daily summary to the ministry owner. Reports of problems are flagged separately for review. Nobody monitors the line around the clock.</p></details>
 </div>
 </div>
 <div class="bottomline flex space"><span class="tag">1019 Ministries &nbsp; / &nbsp; Cincinnati, Ohio</span><a href="#top">Back to the story ↑</a></div>
@@ -286,7 +288,7 @@ summary::-webkit-details-marker{display:none}
 'use strict';
 const $ = id => document.getElementById(id);
 const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 12h18M13 4l8 8-8 8"/></svg>';
-const stages = ['One request','Private review','Your choice','The handoff','Did it help?','The next step'];
+const stages = ['One request','Your privacy','Your choice','The handoff','Did it help?','The next step'];
 const trail=[{page:'start'}];
 const line = (who,what,reply='') => '<div class="'+reply+'"><span class="tag">'+who+'</span>'+what+'</div>';
 const thread = (...messages) => '<div class="chat">'+messages.join('')+'</div>';
@@ -294,87 +296,107 @@ const stamp = (left,right) => '<div class="flex space tag"><span>'+left+'</span>
 const foot = text => '<div class="label fine">'+text+'</div>';
 const big = text => '<p class="big">'+text+'</p>';
 const row = (a,b) => '<div><dt>'+a+'</dt><dd>'+b+'</dd></div>';
-const progress = (count,boots) => stamp('Coordinator view','Private')+'<div class="ledger"><div class="count">'+count+' <small>of 2</small></div><p>Needs confirmed received</p></div><dl>'+row('Bus pass','Received')+row('Work boots', boots)+row('First day at work','Waiting to hear')+'</dl>';
+const progress = (count,boots) => stamp('Daily summary','Example')+'<div class="ledger"><div class="count">'+count+' <small>of 2</small></div><p>Needs confirmed received</p></div><dl>'+row('Bus pass','Received')+row('Work boots',boots)+row('Helper contact','Closed')+'</dl>';
 function show(s){
 const passed=s.choice==='pass';
 const supplied=s.choice==='supply';
-const privateRoute=s.choice==='private';
 switch(s.page){
 case 'start':return {
 stage:1,
 art:'<strong>1019</strong>'+$('river').innerHTML+'<span class="tag">Cincinnati, Ohio</span>',
 title:'Work starts Monday.',
-text:'<p>Imagine a neighbor without stable housing who just got a job. On Friday, someone hands them a 1019 card. They send one text.</p><blockquote class="quote">“I start work Monday. I need steel-toed boots and a bus pass.”</blockquote><p>Try the next 90 seconds as the neighbor, the coordinator and a volunteer.</p>',
+text:'<p>Imagine a neighbor without stable housing who just got a job. On Friday, someone hands them a 1019 card. They send one text.</p><blockquote class="quote">“I start work Monday. I need steel-toed boots and a bus pass.”</blockquote><p>Try both sides of a match in 90 seconds. One task, no phone numbers exchanged.</p>',
 buttons:[['Send the practice text','review']]
 };
 case 'review':return {
 stage:2,
-art:stamp('Friday • 8 AM','Private')+thread(line('1019 coordinator','What size? Can you pick up at our downtown desk?'),line('Neighbor','Men’s 11. Yes, I can get there.','reply'),line('1019 coordinator','We have a pass. Can we post just the boot request and area?'))+foot('Only authorized staff see this conversation.'),
-title:'Who gets to know?',
-text:'<p>You get to approve the wording first.</p><blockquote class="quote">“Steel-toed boots. Men’s 11. Downtown, 45202. Drop off with 1019 by Sunday.”</blockquote>',
-buttons:[['Share just that task','choose'],['Keep my request private','private','private']]
+art:stamp('Friday • 8 AM','Private')+thread(line('1019 • Automatic','What size? Choose an area and a pickup time.'),line('Neighbor','Men’s 11. Downtown. Saturday at noon.','reply'),line('1019 • Automatic','Share these as separate tasks? Your message and number stay private.'))+foot('A proposed service. No actual text will be sent.'),
+title:'You decide what to share.',
+text:'<p>Preview what people could see.</p><blockquote class="quote">Steel-toed boots, men’s 11.<br>One bus pass.<br>Downtown, 45202 • Saturday</blockquote><p>Each helper can choose just one task. You can withdraw either request.</p>',
+buttons:[['Share both tasks','choose'],['Keep my request private','private']]
 };
 case 'private':return {
 stage:3,
-art:stamp('Your request','Private')+big('No public post.')+thread(line('1019 coordinator','Thanks for telling me. I’ll check our supply closet and get back to you.'))+foot('Staff can help privately even when someone declines a listing.'),
-title:'Help stays open.',
-text:'<p>Nothing goes on the board. The coordinator checks for boots in the right size. In this example, a pair is already on the shelf.</p><p>Want to see what a volunteer would see if the neighbor had chosen to share?</p>',
-buttons:[['Follow the private plan','plan'],['Try the public task instead','choose','']]
+art:stamp('Your request','Private')+big('No public post.')+foot('Nobody on the board sees your message.'),
+title:'Your choice stands.',
+text:'<p>No task goes on the board and nobody is matched. You can still look up local resources or decide later. Keeping your information private is always okay.</p>',
+buttons:[['Review the example again','review'],['Start over','reset']]
 };
 case 'choose':return {
 stage:3,
-art:stamp('Current needs','Public')+'<div class="task">'+$('boot').innerHTML+big('Steel-toed boots')+'<p>Men’s 11. Downtown, 45202.<br>Drop off with 1019 by Sunday.</p></div><dl>'+row('Estimated cost','$60')+row('Funding','Ask 1019 or give')+'</dl>',
+art:stamp('Current needs','Public')+'<div class="task">'+$('boot').innerHTML+big('Steel-toed boots')+'<p>Men’s 11. Downtown, 45202.<br>Saturday at noon.</p></div><dl>'+row('Your part','One delivery')+row('Bus pass','Another helper')+'</dl>',
 title:'Could you help?',
-text:'<p>Anyone can browse. Imagine you’re an approved Team 1019 member who has completed screening and signed the volunteer agreement.</p><p>You have an hour free on Saturday. What would work for you?</p>',
-buttons:[['I can deliver if 1019 supplies the boots','supply','supply'],['I’ll buy the boots as a gift','plan','gift'],['I’ll pass this time','pass','pass']]
-};
-case 'supply':return {
-stage:4,
-art:stamp('My commitments','Reserved')+big('Waiting on 1019')+'<dl>'+row('Your spending','$0')+row('Your part','Delivery')+row('Purchase approval','Pending')+'</dl>',
-title:'Your time counts.',
-text:'<p>The task leaves the public board so nobody doubles up. A coordinator checks the budget before making a promise.</p><p>Wait for approval and pickup details. If funds fall through, staff take it from here.</p>',
-buttons:[['See the approved plan','plan'],['Release the task','pass','pass']]
+text:'<p>Imagine you’re a screened Team 1019 volunteer with an hour free. A shop has a donated pair ready for pickup.</p><p>Choose just the boots. Your number stays private.</p>',
+buttons:[['I’ll deliver the donated pair','plan','supply'],['I’ll give a pair of my own','plan','gift'],['I’ll pass this time','pass','pass']]
 };
 case 'pass':return {
 stage:4,
-art:stamp('Team 1019','No obligation')+big('Someone else can say yes.')+foot('Browse again when a task fits your life.'),
-title:'That’s okay.',
-text:'<p>There’s no required schedule. A coordinator stays responsible for the request and checks the deadline.</p><p>In this story, another screened member can help on Saturday. You can follow along.</p>',
-buttons:[['See what happens next','plan'],['Choose a different way to help','choose','']]
+art:stamp('Team 1019','No obligation')+big('Free to pass.')+foot('No reminder or explanation needed.'),
+title:'Someone else can say yes.',
+text:'<p>The task stays available for another volunteer. You can browse again whenever you like.</p><p>In this story another person takes the delivery.</p>',
+buttons:[['Follow their example','plan'],['Try a different choice','choose','']]
 };
 case 'plan':return {
 stage:4,
-art:stamp('Saturday','Confirmed plan')+big('1019 welcome desk')+'<dl>'+row('Drop-off','Saturday, noon')+row('Boots',privateRoute?'1019 supply closet':supplied?'1019 purchased · $58':'Volunteer gift · $58')+row('Bus pass','1019 purchased · $5')+'</dl>'+foot('Fictional desk. In a real task, staff share exact directions only with the person making the delivery.'),
-title:privateRoute?'Staff take it from here.':passed?'A teammate steps in.':'You’ve got a plan.',
-text:'<p>'+(privateRoute?'The coordinator sets the boots aside at the desk.':passed?'Another Team 1019 member buys the boots for $58 and takes them to a verified partner desk.':supplied?'1019 approves the purchase and buys the boots for $58. You pick them up and take them to the verified desk. You spend $0.':'You find the size 11 boots for $58. You buy them as a gift and take them to the verified desk.')+'</p><p>1019 adds a $5 bus pass. The neighbor has agreed to collect both items there. Nobody needs a home address.</p>',
-buttons:[[privateRoute||passed?'See the handoff':'Report my drop-off','desk'],...(!passed&&!privateRoute?[['Plans changed. Release the task','pass','pass']]:[])]
+art:stamp('Saturday','One task')+big('Boot delivery')+'<dl>'+row('Pickup spot','Market entrance')+row('Time','Noon')+row('Boots',supplied?'Donated by a shop':'Volunteer gift')+row('Contact','Via 1019')+'</dl>'+foot('Fictional meeting point. Both people chose the same public place and time.'),
+title:passed?'A volunteer steps in.':'One delivery. That’s it.',
+text:'<p>'+(passed?'Another volunteer brings a pair.':supplied?'Pick up the boots from the shop and bring them to the agreed public spot. You spend $0.':'Bring your pair to the agreed public spot.')+' A different helper handles the bus pass.</p><p>Use preset updates like “I’m here.” No direct chat or phone number needed. Either person can stop.</p>',
+buttons:[[passed?'See the handoff':'Mark the boots delivered','desk'],...(!passed?[['Release this task','pass','pass'],['Stop, block and report a problem','block']]:[])]
+};
+case 'block':return {
+stage:5,
+art:stamp('Safety','Example')+big('Match stopped.')+'<dl>'+row('Updates','Off')+row('Future matches together','Blocked')+row('Report','Flagged for review')+'</dl>',
+title:'You can walk away.',
+text:'<p>Imagine someone asks for your number and keeps pushing. You don’t owe them an explanation. Leave the situation.</p><p>In the proposed system, blocking stops contact through 1019 right away. Reports go to the ministry owner. For emergencies call 911.</p>',
+buttons:[['Try another path','reset']]
 };
 case 'desk':return {
 stage:5,
-art:stamp('Saturday • Noon','At the desk')+'<div class="ledger"><div class="count">0 <small>of 2</small></div><p>Needs confirmed received</p></div><dl>'+row('Work boots','At the desk')+row('Bus pass','At the desk')+row('First day at work','Waiting to hear')+'</dl>',
-title:'Did it reach them?',
-text:'<p>A drop-off tells us where the boots are. The coordinator still needs to ask the neighbor.</p><blockquote class="quote">“Did you get both things? Do the boots fit?”</blockquote><p>Choose the neighbor’s reply.</p>',
-buttons:[['“Yes, I got both. The boots fit!”','received'],['“I got the pass. The boots are too small.”','retry']]
+art:stamp('Delivery reported','Match closed')+big('Your part is done.')+'<dl>'+row('Helper updates','Off')+row('Personal numbers','Private')+row('New requests','Separate tasks')+'</dl>',
+title:'Did the boots fit?',
+text:'<p>Now you’re the neighbor. An automated message from 1019 asks once whether you got what you needed.</p><p>The helper’s part is over either way. Only confirmed items count as received.</p>',
+buttons:[['I got both. The boots fit!','received'],['I got the pass. The boots are too small.','retry'],['Skip the question','skip']]
+};
+case 'skip':return {
+stage:6,
+art:stamp('Daily summary','Example')+big('Receipt unknown.')+foot('Two deliveries reported. Neither counted as confirmed.'),
+title:'No reply required.',
+text:'<p>No one is chased for a response. The report shows both deliveries as unconfirmed. Neither volunteer gets another assignment.</p>',
+buttons:[['Try another path','reset']]
 };
 case 'retry':return {
 stage:5,
-art:progress(1,'Reopened'),
-title:'Try another size.',
-text:'<p>The bus pass is confirmed. The boot request stays open, with a coordinator responsible for the next call.</p><p>The shop agrees to exchange the pair. The neighbor tries a larger size at the partner desk. Staff check again.</p>',
-buttons:[['“These fit. I’ve got what I need.”','received']]
+art:progress(1,'Wrong size'),
+title:'Need a different pair?',
+text:'<p>The pass counts. The boots didn’t work out. You can ask the board for an exchange, or leave it here.</p><p>The first helper gets no message or new assignment.</p>',
+buttons:[['Share an exchange as a new task','exchange'],['Leave it here','end']]
+};
+case 'exchange':return {
+stage:5,
+art:stamp('New task','Separate match')+big('One exchange.')+foot('The first match stays closed.'),
+title:'Someone else says yes.',
+text:'<p>In this example another volunteer exchanges the pair with the shop. You try on the new boots and they fit.</p>',
+buttons:[['Confirm the replacement fits','received']]
 };
 case 'received':return {
 stage:6,
 art:progress(2,'Received'),
-title:'One question left.',
-text:'<p>Staff record the neighbor’s confirmation for each item. The team knows the boots fit and the pass arrived.</p><p>Only the neighbor can tell us how Monday went. At the agreed time, the coordinator checks back.</p>',
-buttons:[['Ask how the first day went','finish']]
+title:'You can leave it there.',
+text:'<p>Both items count as received. Nothing more is expected of either person.</p><p>Want to tell 1019 how Monday goes? That’s your choice. It won’t reopen the match or share your number.</p>',
+buttons:[['Finish here','end'],['Share a one-time update with 1019','finish']]
+};
+case 'end':return {
+stage:6,
+art:stamp('Team 1019','Complete')+big('One yes is enough.')+foot('Any future need starts with a new choice.'),
+title:'A good place to stop.',
+text:'<p>Helping once is meaningful all by itself. If both people freely want a friendship, that’s up to them. The app never hands out anyone’s number.</p><p>Once you share a number yourself, 1019 can’t control calls outside the service.</p>',
+buttons:[['Try another path','reset']]
 };
 case 'finish':return {
 stage:6,
-art:stamp('Monday evening','Private')+'<p class="big quotation">“I made it to work. I’m on the schedule again tomorrow.”</p>'+foot('A fictional reply from the neighbor. No real outcomes are claimed.'),
-title:'A reason to stay in touch.',
-text:'<p>That’s the idea behind NextStepHotline. Listen to what a neighbor is working toward. Make one act of care possible, then follow through.</p><p class="end"><b>Where could you fit?</b> An hour on Saturday, a shop that can exchange boots, a church with a welcome desk. What’s already within reach?</p>',
+art:stamp('Monday evening','Optional update')+'<p class="big quotation">“I made it to work. I’m on the schedule again tomorrow.”</p>'+foot('A fictional reply from the neighbor. No real outcomes are claimed.'),
+title:'A first shift.',
+text:'<p>The neighbor chose to tell 1019. The delivery is still complete, and nobody has taken on another task.</p><p class="end"><b>Where could you fit?</b> One Saturday morning, a pair of boots, a bus pass. What’s already within reach?</p>',
 buttons:[['Try another path','reset']]
 };
 }
