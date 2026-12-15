@@ -5,6 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Try NextStepHotline • 1019 Ministries</title>
+<meta property="og:title" content="Work starts Monday. Could you help?">
+<meta property="og:description" content="Try a fictional Cincinnati story with 1019 Ministries. A pair of work boots, a bus pass and one question after the first shift.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wildobedienceman.github.io/NextStepHotline/preview.jpg">
+<meta property="og:image:alt" content="A pair of work boots by the window. Work starts Monday.">
+<meta property="og:url" content="https://wildobedienceman.github.io/NextStepHotline/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Try one fictional Cincinnati neighbor’s story. Discover how Team 1019 can help someone take their next step.">
 <link rel="icon" href="data:,">
 <style>
@@ -103,7 +110,7 @@ summary::-webkit-details-marker{display:none}
 .top a{font-size:.83rem}
 .crumb{min-height:3.1rem}
 .spread,.faq{grid-template-columns:minmax(0,1fr);gap:1.25rem}
-.poster{min-height:0;padding:1.15rem;gap:1rem}
+.poster{min-height:0;padding:1.05rem;gap:.8rem}
 .start{padding:0 0 0 .75rem;flex-direction:row;justify-content:flex-start;gap:.75rem;align-items:center}
 .start .river{width:58%;margin:0}
 .start strong{font-size:20cqi;padding:0;flex:1}
@@ -120,7 +127,7 @@ summary::-webkit-details-marker{display:none}
 .footer h2{font-size:1.8rem}
 .footer summary{font-size:1rem}
 .chat{gap:.6rem;padding:0}
-.chat>div{font-size:.97rem;padding:.6rem .8rem}
+.chat>div{font-size:.97rem;padding:.5rem .65rem;max-width:97%}
 .chat span{font-size:.635rem;padding-bottom:.2rem}
 .poster .tag{font-size:.65rem}
 .poster .big,.poster .big.quotation{font-size:clamp(1.8rem,8.5vw,2.55rem)}
@@ -136,7 +143,7 @@ summary::-webkit-details-marker{display:none}
 .poster .label{font-size:.8rem}
 }
 @media(max-width:420px){.top .demo{display:none}.top .screen{min-height:3.6rem}.crumb{min-height:2.9rem}.top a:before{content:'Fictional demo';font-size:.7rem;font-weight:400;white-space:nowrap;padding-right:.65rem;border-right:1px solid}.top a{gap:.55rem}}
-@media(max-width:360px){.screen{width:calc(100% - 1.5rem)}.top a:before{display:none}.wordmark span{display:none}.crumb .tag{font-size:.63rem}.steps{max-width:3.5rem;gap:.13rem}}
+@media(max-width:360px){.screen{width:calc(100% - 1.5rem)}.wordmark span{display:none}.crumb .tag{font-size:.63rem}.steps{max-width:3.5rem;gap:.13rem}}
 @media(prefers-reduced-motion:no-preference){.copy,.poster{animation:enter .24s ease-out both}@keyframes enter{from{opacity:.35;transform:translateY(.25rem)}to{opacity:1;transform:none}}}
 @media print{.below button,.action,.steps,.top a,.bottomline a{display:none}.poster{print-color-adjust:exact}.faq{display:block}}
 </style>
@@ -174,6 +181,13 @@ summary::-webkit-details-marker{display:none}
 </footer>
 <template id="river"><svg class="river" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 385" width="800" height="385" fill="#fff">
   <title>Cincinnati riverfront and Roebling Suspension Bridge</title>
+<meta property="og:title" content="Work starts Monday. Could you help?">
+<meta property="og:description" content="Try a fictional Cincinnati story with 1019 Ministries. A pair of work boots, a bus pass and one question after the first shift.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wildobedienceman.github.io/NextStepHotline/preview.jpg">
+<meta property="og:image:alt" content="A pair of work boots by the window. Work starts Monday.">
+<meta property="og:url" content="https://wildobedienceman.github.io/NextStepHotline/">
+<meta name="twitter:card" content="summary_large_image">
   <defs>
     <pattern id="office" width="8" height="9" patternUnits="userSpaceOnUse">
       <path d="M0 1h5v5H0z" fill="#000"/>
@@ -297,14 +311,14 @@ case 'start':return {
 stage:1,
 art:'<strong>1019</strong>'+$('river').innerHTML+'<span class="tag">Cincinnati, Ohio</span>',
 title:'Work starts Monday.',
-text:'<p>Imagine a neighbor without stable housing who just got a job. On Friday, someone hands them a 1019 card. They text one sentence.</p><blockquote class="quote">“I start work Monday. I need steel-toed boots and a bus pass.”</blockquote><p>Try the next 90 seconds as the neighbor, the coordinator and a volunteer.</p>',
+text:'<p>Imagine a neighbor without stable housing who just got a job. On Friday, someone hands them a 1019 card. They send one text.</p><blockquote class="quote">“I start work Monday. I need steel-toed boots and a bus pass.”</blockquote><p>Try the next 90 seconds as the neighbor, the coordinator and a volunteer.</p>',
 buttons:[['Send the practice text','review']]
 };
 case 'review':return {
 stage:2,
-art:stamp('Friday • 8 AM','Private')+thread(line('1019 coordinator','What size boots? And is the downtown desk a good place to pick them up?'),line('Neighbor','Men’s 11. Yes, I can get there.','reply'),line('1019 coordinator','Can we post just the boot request and the service area? We’ll take care of the bus pass here.'))+foot('Only authorized staff see this conversation.'),
+art:stamp('Friday • 8 AM','Private')+thread(line('1019 coordinator','What size? Can you pick up at our downtown desk?'),line('Neighbor','Men’s 11. Yes, I can get there.','reply'),line('1019 coordinator','We have a pass. Can we post just the boot request and area?'))+foot('Only authorized staff see this conversation.'),
 title:'Who gets to know?',
-text:'<p>The coordinator calls back or texts when it’s safe, checks the deadline and reads back the exact task before sharing it.</p><blockquote class="quote">“Steel-toed boots. Men’s 11. Downtown, 45202. Drop off with 1019 by Sunday.”</blockquote><p>As the neighbor, you decide.</p>',
+text:'<p>You get to approve the wording first.</p><blockquote class="quote">“Steel-toed boots. Men’s 11. Downtown, 45202. Drop off with 1019 by Sunday.”</blockquote>',
 buttons:[['Share just that task','choose'],['Keep my request private','private','private']]
 };
 case 'private':return {
@@ -365,7 +379,7 @@ buttons:[['Ask how the first day went','finish']]
 };
 case 'finish':return {
 stage:6,
-art:stamp('Monday evening','Private')+'<p class="big quotation">“I made it to work. My feet hurt, but I’m going back tomorrow.”</p>'+foot('A fictional reply from the neighbor. No real outcomes are claimed.'),
+art:stamp('Monday evening','Private')+'<p class="big quotation">“I made it to work. I’m on the schedule again tomorrow.”</p>'+foot('A fictional reply from the neighbor. No real outcomes are claimed.'),
 title:'A reason to stay in touch.',
 text:'<p>That’s the idea behind NextStepHotline. Listen to what a neighbor is working toward. Make one act of care possible, then follow through.</p><p class="end"><b>Where could you fit?</b> An hour on Saturday, a shop that can exchange boots, a church with a welcome desk. What’s already within reach?</p>',
 buttons:[['Try another path','reset']]

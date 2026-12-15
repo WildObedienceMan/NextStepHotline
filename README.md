@@ -2,6 +2,7 @@
 
 **1019 Ministries · Cincinnati · A fictional walkthrough**
 
+[**Play the interactive walkthrough →**](https://wildobedienceman.github.io/NextStepHotline/)
 > “I start work Monday. I need steel-toed boots and a bus pass.”
 
 A neighbor shared this privately. A coordinator checked what would help, agreed on a safe place to pick things up and asked permission to share just the task.
